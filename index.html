@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="description" content="StudyHub — Hệ sinh thái học tập cá nhân toàn diện, tối ưu hiệu năng và tiết kiệm tài nguyên." />
+  <title>StudyHub — Hệ sinh thái học tập cá nhân</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#viewContainer" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell" id="appShell">
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop" data-action="close-mobile-sidebar"></div>
+
+    <!-- THANH ĐIỀU HƯỚNG BÊN TRÁI -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-head">
+        <button class="brand-btn" data-action="navigate" data-view="dashboard" title="Về trang chủ StudyHub">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-text">
+            <strong class="brand-name">StudyHub</strong>
+            <small class="brand-sub">Hệ sinh thái học tập</small>
+          </span>
+        </button>
+        <button class="icon-btn sidebar-toggle" data-action="toggle-sidebar" aria-label="Thu gọn hoặc mở rộng thanh bên" title="Thu gọn thanh bên">
+          <span data-icon="panel"></span>
+        </button>
+      </div>
+
+      <nav class="nav-groups" id="sidebarNav" aria-label="Các phân hệ học tập"></nav>
+
+      <div class="sidebar-footer">
+        <button class="profile-chip" data-action="navigate" data-view="profile" aria-label="Mở hồ sơ cá nhân">
+          <span class="avatar avatar-sm" id="sidebarAvatar" aria-hidden="true">H</span>
+          <span class="profile-chip-meta">
+            <strong id="sidebarName">Đức Hợp</strong>
+            <small id="sidebarHandle">@Im_SoCrush</small>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- KHU VỰC CHÍNH -->
+    <div class="main-area">
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" data-action="open-mobile-sidebar" aria-label="Mở thanh điều hướng">
+            <span data-icon="menu"></span>
+          </button>
+          <button class="search-trigger" id="openSearchBtn" data-action="open-palette" aria-label="Mở tìm kiếm và lệnh nhanh">
+            <span class="search-trigger-left">
+              <span data-icon="search"></span>
+              <span class="search-placeholder">Tìm nhanh môn học, nhiệm vụ, ghi chú, flashcard...</span>
+            </span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <button class="mini-focus-pill hidden" id="miniFocusPill" data-action="navigate" data-view="focus" title="Đang chạy phiên tập trung">
+            <span class="dot-accent"></span>
+            <span id="miniFocusTime">25:00</span>
+          </button>
+
+          <button class="status-pill" id="lifecyclePill" data-action="trigger-sleep" title="Nhấn để cho StudyHub nghỉ ngơi ngay">
+            <span class="status-dot" id="lifecycleDot"></span>
+            <span id="lifecycleLabel">Đang hoạt động</span>
+          </button>
+
+          <span class="streak-pill" id="streakBadge" title="Chuỗi ngày học liên tiếp">🔥 0 ngày</span>
+
+          <button class="icon-btn" id="themeToggleBtn" data-action="toggle-theme" aria-label="Chuyển giao diện sáng hoặc tối" title="Đổi giao diện Sáng / Dark Mode">
+            <span data-icon="sun"></span>
+          </button>
+
+          <button class="avatar avatar-btn" id="topbarAvatar" data-action="navigate" data-view="profile" aria-label="Hồ sơ cá nhân">H</button>
+        </div>
+      </header>
+
+      <main class="content" id="viewContainer" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- BẢNG LỆNH TÌM KIẾM NHANH (CTRL+K) -->
+  <div class="modal-backdrop hidden" id="cmdModal" role="dialog" aria-modal="true" aria-labelledby="cmdTitle">
+    <div class="modal-box cmd-box">
+      <div class="cmd-header">
+        <span data-icon="search"></span>
+        <label for="cmdInput" id="cmdTitle" class="sr-only">Tìm kiếm và điều khiển nhanh</label>
+        <input id="cmdInput" class="cmd-input" type="text" placeholder="Tìm trang, môn học, nhiệm vụ, ghi chú, bộ thẻ hoặc gõ lệnh (ngủ, giao diện, tập trung)..." autocomplete="off" />
+        <button class="kbd-btn" data-action="close-palette" aria-label="Đóng bảng lệnh">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> di chuyển</span>
+        <span><kbd>Enter</kbd> mở</span>
+        <span><kbd>Esc</kbd> đóng</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH NGỦ TOÀN CỤC (TĨNH, KHÔNG ANIMATION LẶP) -->
+  <div class="sleep-overlay hidden" id="sleepOverlay" role="dialog" aria-modal="true" aria-labelledby="sleepTitle">
+    <div class="sleep-card">
+      <div class="sleep-zzz" aria-hidden="true">
+        <span class="zzz-lg">Z</span><span class="zzz-md">z</span><span class="zzz-sm">z</span>
+      </div>
+      <h2 id="sleepTitle">StudyHub đang nghỉ ngơi</h2>
+      <p id="sleepMeta">Ứng dụng đã tạm dừng do không hoạt động. Đánh thức StudyHub để tiếp tục học tập nhé!</p>
+      <div class="sleep-stats" id="sleepStatsText"></div>
+      <button class="btn btn-primary btn-wake" id="wakeBtn" data-action="wake-app">Đánh thức StudyHub</button>
+    </div>
+  </div>
+
+  <!-- THÔNG BÁO KHÔI PHỤC NHẸ -->
+  <div class="wake-banner hidden" id="wakeBanner" role="status" aria-live="polite">Đang đánh thức StudyHub...</div>
+
+  <!-- VÙNG THÔNG BÁO TOAST -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
